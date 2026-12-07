@@ -5,79 +5,75 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Movie Details | MovieHub</title>
+    <title>Favorites | MovieHub</title>
     <link rel="icon" type="image/png" href="images/logo.png">
 
-<meta
-    name="description"
-    content="View detailed information about movies on MovieHub."
->
+    <meta name="description" content="View and manage your favorite movies on MovieHub.">
+    <meta name="author" content="Azuwuigne Kizito">
 
-<meta name="author" content="Azuwuigne Kizito">
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet"
->
-
+    <!-- CSS -->
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/responsive.css"></head>
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
 
 <body>
 
-<header>
+    <header>
 
-    <div class="logo">
-        <a href="index.html" class="logo-link">
-            <img src="images/logo.png" alt="MovieHub Logo">
-            <h1>MovieHub</h1>
-        </a>
-    </div>
-
-    <div class="search-box">
-        <input
-            type="search"
-            id="movie-search"
-            placeholder="Search for a movie..."
-        >
-
-        <button id="search-btn">Search</button>
-    </div>
-
-    <nav>
-        <ul class="navigation">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="search.html">Search</a></li>
-            <li><a href="favorites.html" class="active">Favorites</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="details.html">Movie Details</a></li>
-        </ul>
-    </nav>
-
-</header>
-
-<main class="content">
-
-    <section>
-
-        <h2>My Favorite Movies</h2>
-
-        <div id="favorites-container">
-            <p>No favorite movies yet.</p>
+        <div class="logo">
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.png" alt="MovieHub Logo">
+                <h1>MovieHub</h1>
+            </a>
         </div>
 
-    </section>
+        <div class="search-box">
+            <input
+                type="search"
+                id="movie-search"
+                aria-label="Search movies"
+                placeholder="Search for a movie...">
 
-</main>
+            <button id="search-btn">Search</button>
+        </div>
 
-<footer>
-    <p>&copy; 2026 MovieHub | WDD330 Final Project</p>
-</footer>
+        <nav aria-label="Main">
+            <ul class="navigation">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="favorites.html" class="active" aria-current="page">Favorites</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="details.html">Movie Details</a></li>
+            </ul>
+        </nav>
 
-<script type="module" src="js/favorites.js"></script>
+    </header>
+
+    <main class="content">
+
+        <section>
+            <h2>My Favorite Movies</h2>
+
+            <div id="favorites-container">
+                <p>No favorite movies yet.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MovieHub | WDD330 Final Project</p>
+    </footer>
+
+    <script type="module" src="js/favorites.js"></script>
 
 </body>
 </html>
