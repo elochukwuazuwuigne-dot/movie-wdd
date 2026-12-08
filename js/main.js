@@ -1,45 +1,79 @@
 import { getTrendingMovies } from "./api.js";
+import { GENRES, getMoviesByGenre } from "./genres.js";
 
 const movieContainer = document.querySelector("#movie-container");
+const genreSelect = document.querySelector("#genre-filter");
+const heroTitle = document.querySelector(".hero h2");
 
-async function displayTrendingMovies() {
-    const movies = await getTrendingMovies();
-
+function renderMovies(movies) {
     if (!movies.length) {
-        movieContainer.innerHTML = `
-            <p>Unable to load movies. Please try again later.</p>
-        `;
+        movieContainer.innerHTML = "<p>No movies found for this genre.</p>";
         return;
     }
 
-    movieContainer.innerHTML = movies.map(movie => `
-        <article class="movie-card">
+    movieContainer.innerHTML = movies.map(movie => {
+        const poster = movie.poster_path
+            ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+            : "images/logo.png";
 
-            <img
-                src="https://image.tmdb.org/t/p/w500${movie.poster_path}"
-                alt="${movie.title} poster"
-                loading="lazy"
-            >
+        return `
+            <article class="movie-card">
 
-            <div class="movie-info">
-                <h3>${movie.title}</h3>
+                <img
+                    src="${poster}"
+                    alt="${movie.title} poster"
+                    loading="lazy"
+                >
 
-                <p>⭐ ${movie.vote_average.toFixed(1)}</p>
+                <div class="movie-info">
+                    <h3>${movie.title}</h3>
 
-                <p>
-                    ${movie.release_date || "Release date unavailable"}
-                </p>
+                    <p>⭐ ${(movie.vote_average || 0).toFixed(1)}</p>
 
-                <button type="button">
-                    View Details
-                </button>
-            </div>
+                    <p>${movie.release_date || "Release date unavailable"}</p>
 
-        </article>
-    `).join("");
+                    <a href="details.html?id=${movie.id}" class="details-button">
+                        View Details
+                    </a>
+                </div>
+
+            </article>
+        `;
+    }).join("");
 }
 
-displayTrendingMovies();
+async function showMovies(genreId = "") {
+    movieContainer.innerHTML = "<p>Loading movies...</p>";
+
+    try {
+        const movies = genreId
+            ? await getMoviesByGenre(genreId)
+            : await getTrendingMovies();
+
+        renderMovies(movies);
+    } catch (error) {
+        console.error("Error loading movies:", error);
+        movieContainer.innerHTML =
+            "<p>Unable to load movies. Please try again later.</p>";
+    }
+}
+
+// Fill the dropdown with the genres from genres.js
+genreSelect.innerHTML += GENRES
+    .map(genre => `<option value="${genre.id}">${genre.name}</option>`)
+    .join("");
+
+genreSelect.addEventListener("change", () => {
+    const selected = genreSelect.selectedOptions[0];
+
+    heroTitle.textContent = genreSelect.value
+        ? `${selected.textContent} Movies`
+        : "Trending Movies";
+
+    showMovies(genreSelect.value);
+});
+
+showMovies();
 
 function displayHomeFavorites() {
     const favoritesList = document.querySelector("#favorites-list");

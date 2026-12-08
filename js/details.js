@@ -1,4 +1,5 @@
 import { ACCESS_TOKEN, BASE_URL, IMAGE_URL } from "./config.js";
+import { isInWatchlist, toggleWatchlist } from "./watchlist.js";
 
 const detailsContainer = document.querySelector("#movie-details");
 
@@ -105,12 +106,21 @@ function displayMovie(movie) {
                     Add to Favorites
                 </button>
 
+                <button
+                    id="watchlist-btn"
+                    type="button"
+                >
+                    Add to Watchlist
+                </button>
+
             </div>
 
         </article>
     `;
 
     setupFavoriteButton(movie);
+
+    setupWatchlistButton(movie);
 
     saveRecentlyWatched(movie);
 }
@@ -163,6 +173,25 @@ function setupFavoriteButton(movie) {
 }
 
 
+function setupWatchlistButton(movie) {
+
+    const button = document.querySelector("#watchlist-btn");
+
+    function updateLabel() {
+        button.textContent = isInWatchlist(movie.id)
+            ? "Remove from Watchlist"
+            : "Add to Watchlist";
+    }
+
+    updateLabel();
+
+    button.addEventListener("click", () => {
+        toggleWatchlist(movie);
+        updateLabel();
+    });
+}
+
+
 function saveRecentlyWatched(movie) {
 
     let recent =
@@ -187,5 +216,3 @@ function saveRecentlyWatched(movie) {
 
 
 getMovieDetails();
-
-
