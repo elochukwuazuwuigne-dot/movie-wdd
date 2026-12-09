@@ -1,5 +1,8 @@
 import { ACCESS_TOKEN, BASE_URL, IMAGE_URL } from "./config.js";
 import { isInWatchlist, toggleWatchlist } from "./watchlist.js";
+import { initHeaderSearch } from "./header.js";
+
+initHeaderSearch();
 
 const detailsContainer = document.querySelector("#movie-details");
 

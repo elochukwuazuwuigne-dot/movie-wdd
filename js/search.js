@@ -96,3 +96,11 @@ searchInput.addEventListener("keydown", (event) => {
         searchMovies();
     }
 });
+
+// Run the search automatically when coming from another page's search box
+const initialQuery = new URLSearchParams(window.location.search).get("q");
+
+if (initialQuery) {
+    searchInput.value = initialQuery;
+    searchMovies();
+}

@@ -1,4 +1,7 @@
 import { getWatchlist, removeFromWatchlist } from "./watchlist.js";
+import { initHeaderSearch } from "./header.js";
+
+initHeaderSearch();
 
 const container = document.querySelector("#watchlist-container");
 

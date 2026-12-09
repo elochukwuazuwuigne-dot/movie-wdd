@@ -1,10 +1,30 @@
+import { initHeaderSearch } from "./header.js";
+
 const favoritesContainer =
     document.querySelector("#favorites-container");
 
+function escapeHTML(value = "") {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function getFavorites() {
+    try {
+        const value = JSON.parse(localStorage.getItem("favorites"));
+        return Array.isArray(value) ? value : [];
+    } catch {
+        return [];
+    }
+}
+
 function displayFavorites() {
 
-    const favorites =
-        JSON.parse(localStorage.getItem("favorites")) || [];
+    const favorites = getFavorites();
 
     if (!favorites.length) {
         favoritesContainer.innerHTML =
@@ -12,19 +32,27 @@ function displayFavorites() {
         return;
     }
 
-    favoritesContainer.innerHTML = favorites.map(movie => `
+    favoritesContainer.innerHTML = favorites.map(movie => {
+
+        const title = escapeHTML(movie.title);
+
+        const poster = movie.poster_path
+            ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+            : "images/logo.png";
+
+        return `
 
         <article class="movie-card">
 
             <img
-                src="https://image.tmdb.org/t/p/w500${movie.poster_path}"
-                alt="${movie.title} poster"
+                src="${poster}"
+                alt="${title} poster"
                 loading="lazy"
             >
 
             <div class="movie-info">
 
-                <h3>${movie.title}</h3>
+                <h3>${title}</h3>
 
                 <p>
                     ⭐ ${(movie.vote_average || 0).toFixed(1)}
@@ -41,7 +69,9 @@ function displayFavorites() {
 
         </article>
 
-    `).join("");
+        `;
+    }).join("");
 }
 
+initHeaderSearch();
 displayFavorites();
